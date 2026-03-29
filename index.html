@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mac Tech Exchange</title>
+
+<!-- Supabase JS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<style>
+body {font-family: Arial; margin:0; background:#0f172a; color:white;}
+header {display:flex; justify-content:space-between; padding:10px; background:#020617;}
+nav a {margin:0 10px; cursor:pointer; color:white;}
+section {display:none; padding:20px;}
+.active {display:block;}
+.btn {background:#22c55e; padding:10px 20px; border:none; border-radius:5px; color:white; cursor:pointer;}
+.card {background:#1e293b; padding:15px; margin:15px 0; border-radius:10px;}
+.card a {color:#22c55e; text-decoration:none;}
+input {width:100%; padding:10px; margin:8px 0;}
+footer {text-align:center; padding:20px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>💻 Mac Tech Exchange</h2>
+<nav>
+<a onclick="show('home')">Home</a>
+<a onclick="show('services')">Services</a>
+<a onclick="show('login')">Login</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+<h1>Welcome to Mac Tech Exchange</h1>
+<p>Your trusted digital & lifestyle services provider</p>
+<button class="btn" onclick="show('signup')">Create Account</button>
+</section>
+
+<!-- SIGNUP -->
+<section id="signup">
+<h2>Create Account</h2>
+<input id="email" type="email" placeholder="Email" required>
+<input id="password" type="password" placeholder="Password" required>
+<button class="btn" onclick="signup()">Sign Up</button>
+<p onclick="show('login')" style="cursor:pointer;">Already have an account? Login</p>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+<h2>Login</h2>
+<input id="logemail" type="email" placeholder="Email">
+<input id="logpass" type="password" placeholder="Password">
+<button class="btn" onclick="login()">Login</button>
+<p onclick="resetPassword()" style="cursor:pointer;">Forgot Password?</p>
+<p onclick="show('signup')" style="cursor:pointer;">Don't have an account? Sign up</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h2>Our Services</h2>
+<div id="lockedMsg">⚠️ Please login to view services</div>
+<div id="content" style="display:none;">
+  <div class="card">
+    <h3>Social Media Solutions</h3>
+    <p>Buy verified accounts & boost your presence.</p>
+    <a href="https://wa.me/message/4CQ6HWW6KJ3PD1" target="_blank">Trade on WhatsApp</a>
+  </div>
+
+  <div class="card">
+    <h3>Virtual Numbers</h3>
+    <p>Access numbers from 180+ countries.</p>
+    <a href="https://wa.me/message/4CQ6HWW6KJ3PD1" target="_blank">Trade</a>
+  </div>
+
+  <div class="card">
+    <h3>International Gifting</h3>
+    <p>Send gifts worldwide easily.</p>
+    <a href="https://wa.me/message/4CQ6HWW6KJ3PD1" target="_blank">Trade</a>
+  </div>
+
+  <div class="card">
+    <h3>SIM & eSIM Services</h3>
+    <p>Global SIM activation services.</p>
+    <a href="https://wa.me/message/4CQ6HWW6KJ3PD1" target="_blank">Trade</a>
+  </div>
+
+  <div class="card">
+    <h3>Content & Updates</h3>
+    <p>Celebrity, tech, dating & trending updates.</p>
+    <a href="https://wa.me/message/4CQ6HWW6KJ3PD1" target="_blank">Trade</a>
+  </div>
+
+  <div class="card">
+    <h3>Editing & Documentation</h3>
+    <p>Documents, IDs, certificates & more.</p>
+    <a href="https://wa.me/message/4CQ6HWW6KJ3PD1" target="_blank">Trade</a>
+  </div>
+
+  <p>Contact Support: <a href="mailto:macd2829@gmail.com" style="color:#22c55e;">macd2829@gmail.com</a></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Mac Tech Exchange</p>
+</footer>
+
+<script>
+// Supabase setup
+const supabaseUrl = "https://xclrxjwznjchnunucftu.supabase.co";
+const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhjbHJ4and6bmpjaG51bnVjZnR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3NzU5NTcsImV4cCI6MjA5MDM1MTk1N30.vXWA93XU8W_IO3SlnbXTU484A1GKLp88nu2KYOwxSVc";
+const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+let isLoggedIn = false;
+
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  if(id==="services"){
+    if(isLoggedIn){
+      document.getElementById("lockedMsg").style.display="none";
+      document.getElementById("content").style.display="block";
+    } else {
+      document.getElementById("lockedMsg").style.display="block";
+      document.getElementById("content").style.display="none";
+    }
+  }
+}
+
+// SIGN UP
+async function signup(){
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const { data, error } = await supabase.auth.signUp({ email, password });
+
+  if(error) alert(error.message);
+  else alert("Account created! Please verify your email.");
+}
+
+// LOGIN
+async function login(){
+  const email = document.getElementById("logemail").value;
+  const password = document.getElementById("logpass").value;
+
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+  if(error) alert(error.message);
+  else{
+    alert("Login successful!");
+    isLoggedIn = true;
+    show("services");
+  }
+}
+
+// RESET PASSWORD
+async function resetPassword(){
+  const email = prompt("Enter your email for password reset");
+  if(!email) return;
+  const { data, error } = await supabase.auth.resetPasswordForEmail(email);
+
+  if(error) alert(error.message);
+  else alert("Password reset email sent! Check your inbox.");
+}
+</script>
+
+</body>
+</html>
